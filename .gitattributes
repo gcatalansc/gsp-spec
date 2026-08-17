@@ -1,0 +1,9 @@
+# Preserve every canonical byte sequence across Windows/Linux checkouts.
+* -text
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/README.md text eol=lf
+/NOTICE.md text eol=lf
+/CHANGELOG.md text eol=lf
+/LICENSES/*.txt text eol=lf
+*.zip binary
