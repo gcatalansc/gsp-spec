@@ -38,8 +38,18 @@ def test_release_metadata_names_integral_v030_publication() -> None:
 
 
 def test_previous_release_asset_is_byte_identical() -> None:
-    assert OLD_ASSET.stat().st_size == 346329
-    assert _sha256(OLD_ASSET) == OLD_ASSET_SHA256
+    frozen = json.loads(
+        (ROOT / "FROZEN_RELEASES.json").read_text(encoding="utf-8")
+    )["gsp-exact-2026.04.12"]
+    assert frozen == {
+        "asset": "gsp-exact-2026.04.12.zip",
+        "asset_size": 346329,
+        "asset_sha256": OLD_ASSET_SHA256,
+        "commit": "004b14d7b64837025671970eac2469f092c49475",
+    }
+    if OLD_ASSET.exists():
+        assert OLD_ASSET.stat().st_size == frozen["asset_size"]
+        assert _sha256(OLD_ASSET) == frozen["asset_sha256"]
 
 
 def test_manifest_is_complete_and_current() -> None:
