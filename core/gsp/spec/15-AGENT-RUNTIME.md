@@ -1,7 +1,8 @@
 ---
 title: "15 — Agent Runtime"
 scope: session management, checkpoints, tool state, resume semantics
-date: 2026-04-12
+date: 2026-08-23
+version: 0.3.0
 upstream: Memory Layer (10), Context Engineering (11), Task Projection (12)
 downstream: LLM Final / Tool Execution
 ---
@@ -29,6 +30,9 @@ Sin esta capa, la arquitectura resuelve *request processing* pero no *long-runni
 5. El runtime **MUST** soportar **resume semantics**: si una sesión se interrumpe y se reanuda, el agente debe poder continuar desde el último checkpoint sin repetir trabajo.
 
 6. El runtime **MUST** registrar un **ActionTrace** de todas las acciones ejecutadas (tool calls, memory writes, responses) para trazabilidad y debugging.
+
+7. Antes de cualquier tool call, el runtime **MUST** validar un programa, una
+ruta determinista y una propuesta finalizada sin ampliación de autoridad.
 
 ---
 
@@ -171,6 +175,23 @@ Cuando se ejecutan >5 tool calls consecutivos sin respuesta al usuario, el runti
 2. Resumir los tool results intermedios.
 3. Preservar solo el resultado final relevante.
 4. Registrar la secuencia completa en ActionTrace.
+
+### 4.4 Gate agéntico previo a herramientas
+
+La secuencia obligatoria es:
+
+```text
+AgenticActionProgramV2
+  → DeterministicAgenticRouteV2
+  → AgenticActionProposalV2
+  → fail-closed finalizer
+  → simulator o executor explícitamente autorizado
+```
+
+Si la disposición final es `clarify`, `abstain` o `escalate`, el runtime
+**MUST NOT** iniciar tool calls. Registra la decisión y sus `DecisionBasis` en el
+ActionTrace. Si el finalizador corrige la propuesta, registra cada campo
+normalizado y su causa.
 
 ---
 

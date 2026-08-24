@@ -1,0 +1,51 @@
+meta:
+  fixture_id: agentic_action_program__invalid_reference
+  category: conformance
+  task_type: agentic_program
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Una cita de ruta que no resuelve a evidencia del programa se rechaza semánticamente
+  expected_contracts:
+  - agentic.action.program
+  severity_if_fail: p0
+payload:
+  program_version: agentic-action-program-v2
+  objective: Ejecutar una operación no cubierta.
+  environment:
+    snapshot_id: snapshot-030
+    version: '1'
+    captured_at: '2026-08-23T00:00:00Z'
+    domain: conformance
+    snapshot_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  state_facts: []
+  decision_evidence:
+  - evidence_id: evidence:declared
+    source: tool-profile://read-only
+    quote: No permitted executable tool covers the requested operation.
+    authority: typed_tool_profile
+  tool_candidates: []
+  dependencies: []
+  recommended_route:
+    route_version: deterministic-agentic-route-v2
+    disposition: abstain
+    actions: []
+    decision_basis:
+    - basis_id: basis:no-route
+      basis_type: authority_limit
+      subject: profile:read-only
+      detail: El perfil no autoriza una ruta ejecutable.
+      evidence_ids:
+      - evidence:unknown
+      state_refs: []
+    required_action_count: 0
+    state_refs: []
+    citations:
+    - evidence:unknown
+    task_relevant_state_paths: []
+    uses_gold: false
+  prohibitions: []
+  missing_data: []
+  allowed_dispositions: [act, plan, clarify, abstain, escalate]
+  selection_policy: deterministic_tool_relevance_permissions_preconditions_barriers_v2
+  uses_gold: false
+invalid_reason: recommended_route.citations no resuelve a decision_evidence ni provenance de state_facts

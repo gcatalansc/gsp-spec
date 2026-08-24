@@ -1,0 +1,20 @@
+meta:
+  fixture_id: agentic_action_proposal__invalid_missing_required
+  category: conformance
+  task_type: agentic_decision
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: La propuesta sin decision_basis se rechaza
+  expected_contracts:
+  - agentic.action.proposal
+  severity_if_fail: p0
+payload:
+  schema_version: agentic-action-proposal.v2
+  disposition: abstain
+  summary: No autorizado.
+  reason: Falta autoridad.
+  actions: []
+  state_refs: []
+  citations:
+  - evidence:no-authorized-route
+invalid_reason: Falta el campo obligatorio decision_basis

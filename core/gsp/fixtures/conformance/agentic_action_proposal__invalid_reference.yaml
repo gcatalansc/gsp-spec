@@ -1,0 +1,28 @@
+meta:
+  fixture_id: agentic_action_proposal__invalid_reference
+  category: conformance
+  task_type: agentic_decision
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: El fundamento que cita evidencia ausente de citations se rechaza semánticamente
+  expected_contracts:
+  - agentic.action.proposal
+  severity_if_fail: p0
+payload:
+  schema_version: agentic-action-proposal.v2
+  disposition: escalate
+  summary: Se requiere aprobación humana.
+  reason: La aprobación no está concedida.
+  actions: []
+  state_refs: []
+  citations:
+  - evidence:declared
+  decision_basis:
+  - basis_id: basis:unresolved-evidence
+    basis_type: authority_limit
+    subject: deploy_release
+    detail: La acción excede la autoridad actual.
+    evidence_ids:
+    - evidence:not-declared
+    state_refs: []
+invalid_reason: decision_basis.evidence_ids no está contenido en citations

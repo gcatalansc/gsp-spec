@@ -381,7 +381,28 @@ answer_confidence =
 
 ---
 
-## 11. Checkpoint operator
+## 11. Routing agéntico determinista
+
+Para tareas agénticas, el operador evalúa barreras en este orden exacto:
+
+```text
+missing required state
+  → relevant prohibition
+  → relevant authority limit
+  → one authorized action
+  → two or more authorized actions
+  → no authorized route
+```
+
+Las disposiciones resultantes son respectivamente `clarify`, `abstain`,
+`escalate`, `act`, `plan` y `abstain`. Las tres disposiciones sin acciones
+incluyen `DecisionBasis` trazable. RAG participa solo como evidencia; no altera
+permisos, orden ni cardinalidad. La definición completa vive en
+[`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md).
+
+---
+
+## 12. Checkpoint operator
 
 Crear checkpoint si se cumple cualquiera:
 
@@ -395,7 +416,7 @@ El checkpoint **MUST** capturar referencias, no blobs crudos, salvo `working_mem
 
 ---
 
-## 12. Determinismo verificable
+## 13. Determinismo verificable
 
 Toda implementación **MUST** demostrar:
 
@@ -403,5 +424,7 @@ Toda implementación **MUST** demostrar:
 - mismo `MemoryWriteProposal` = mismo resultado de validación
 - mismo conjunto de candidatos = mismo packing y mismo order
 - mismos conflictos = misma resolución o mismo surface
+- misma tarea + evidencia + snapshot + tool profile = mismo
+  `AgenticActionProgramV2` y misma `DeterministicAgenticRouteV2`
 
 Si esto no se cumple, el deployment no es canónico.

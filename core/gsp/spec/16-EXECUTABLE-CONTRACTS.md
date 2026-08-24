@@ -26,9 +26,15 @@ La superficie ejecutable **MUST** incluir:
 - `core/gsp/schemas/schema-registry.schema.json`
 - `core/gsp/openapi/gsp-control-plane.openapi.yaml`
 - `core/gsp/fixtures/contracts/`
+- `core/gsp/fixtures/conformance/`
 - `core/gsp/fixtures/golden/`
 
 Si falta uno de estos artefactos, la superficie ejecutable queda incompleta.
+
+Para la frontera agéntica, la superficie incluye además
+`agentic.decision.common.schema.json`, `agentic.action.program.schema.json`,
+`deterministic.agentic.route.schema.json` y
+`agentic.action.proposal.schema.json`.
 
 ---
 
@@ -227,7 +233,7 @@ Todo fixture contractual usa envelope `meta + payload`.
 ```yaml
 meta:
   fixture_id: string
-  category: contract
+  category: contract | conformance
   task_type: schema_conformance
   source_docs: list[string]
   expected_behavior: string
@@ -238,6 +244,10 @@ invalid_reason: optional[string]
 ```
 
 Todo fixture inválido **MUST** documentar la razón exacta del rechazo.
+
+Los fixtures `conformance` de gobernanza agéntica no son casos development ni
+held-out. Los inválidos de referencia cruzada pueden validar estructuralmente y
+**MUST** ser rechazados por el verificador semántico.
 
 ---
 

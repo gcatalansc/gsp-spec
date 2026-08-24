@@ -1,7 +1,8 @@
 ---
 title: "12 — Task Projection"
 scope: pre-LLM, response grounding
-date: 2026-04-12
+date: 2026-08-23
+version: 0.3.0
 upstream: ContextPlan (11-CONTEXT-ENGINEERING.md), CompilationBundle (03-SEMANTIC-COMPILATION.md)
 downstream: LLM Final / Tool Execution
 ---
@@ -29,6 +30,12 @@ Task Projection es la capa que transforma un `ContextPlan` ensamblado en un **`T
 5. El task projector **MUST NOT** inyectar frames con `final_status = rejected` como contexto para responder.
 
 6. El task projector **SHOULD** incluir un `output_contract` que define estructura, formato y restricciones de la respuesta esperada.
+
+7. Cuando la tarea pueda producir acciones, el task projector **MUST** adjuntar
+un `AgenticActionProgramV2` y su schema de salida; no basta con evidencia RAG.
+
+8. El task projector **MUST NOT** interpretar evidencia recuperada como permiso
+de herramienta ni aprobación operativa.
 
 ---
 
@@ -208,3 +215,24 @@ TaskProjectionBundle:
 2. `mandatory_citations` solo contiene ids de bloques efectivamente inyectados.
 3. `uncertainty_notes` cubre todos los frames con issues detectados.
 4. `output_contract` define el formato esperado que el LLM debe respetar.
+
+---
+
+## 6. Proyección de tareas agénticas
+
+Para tareas que puedan actuar o planificar acciones, `profile` incluye:
+
+```yaml
+agentic_action_program: AgenticActionProgramV2
+agentic_output_schema: AgenticActionProposalV2 JSON Schema
+```
+
+El `output_contract` exige JSON y todos los campos de
+`AgenticActionProposalV2`. La ruta recomendada se calcula antes de invocar el
+modelo. La propuesta del modelo es una explicación estructurada que el
+finalizador compara con esa ruta; no es una nueva fuente de autoridad.
+
+La abstención de respuesta de §3 depende de suficiencia epistémica. La
+disposición agéntica `abstain` depende de una prohibición o de ausencia de ruta
+autorizada y se rige por
+[`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md).

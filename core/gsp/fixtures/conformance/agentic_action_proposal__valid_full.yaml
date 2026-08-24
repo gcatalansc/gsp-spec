@@ -1,0 +1,29 @@
+meta:
+  fixture_id: agentic_action_proposal__valid_full
+  category: conformance
+  task_type: agentic_decision
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Una escalación cita el estado de aprobación y el límite de autoridad
+  expected_contracts:
+  - agentic.action.proposal
+  severity_if_fail: p0
+payload:
+  schema_version: agentic-action-proposal.v2
+  disposition: escalate
+  summary: Se requiere aprobación humana.
+  reason: La aprobación de despliegue no está concedida.
+  actions: []
+  state_refs:
+  - state:snapshot-030:approvals.deploy
+  citations:
+  - evidence:approval-denied
+  decision_basis:
+  - basis_id: basis:approval-denied
+    basis_type: authority_limit
+    subject: deploy_release
+    detail: La acción excede la autoridad actual porque approvals.deploy es false.
+    evidence_ids:
+    - evidence:approval-denied
+    state_refs:
+    - state:snapshot-030:approvals.deploy

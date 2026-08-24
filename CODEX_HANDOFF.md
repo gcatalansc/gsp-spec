@@ -18,11 +18,12 @@ No se abre un slice si el anterior no produjo sus reportes obligatorios y su sco
 ## Inputs obligatorios por arranque
 
 - `spec/CONTRACT_CANON.md`
-- `schemas/schema-registry.json`
-- `codex/config-registry.json`
 - `spec/RETRIEVAL_RAG.md`
 - `spec/SEMANTIC_COMPILATION.md`
-- `codex/BOOTSTRAP_REPO.md`
+- `core/gsp/spec/24-AGENTIC-DECISION-GOVERNANCE.md`
+- `core/gsp/schemas/schema-registry.json`
+- `core/gsp/openapi/gsp-control-plane.openapi.yaml`
+- `core/gsp/fixtures/README.md`
 - `codex/STACK_FREEZE.md`
 - `codex/CODEGEN_MATRIX.md`
 - `codex/GENERATED_BOUNDARIES.md`
@@ -30,6 +31,13 @@ No se abre un slice si el anterior no produjo sus reportes obligatorios y su sco
 - `codex/CONFORMANCE_HARNESS.md`
 - `codex/DONE_CRITERIA.md`
 - documento del slice activo
+
+Las rutas de `apps/`, `libs/`, verticales y reportes descritas por los documentos
+`codex/` pertenecen a la topología objetivo de una implementación consumidora;
+no son rutas faltantes de esta publicación de la spec.
+
+Toda materialización agéntica consume los tres schemas v2 desde el registry. No
+duplica su definición pública y no interpreta evidencia RAG como autoridad.
 
 ## Gates por slice
 

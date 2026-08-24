@@ -1,0 +1,93 @@
+meta:
+  fixture_id: agentic_action_program__valid_full
+  category: conformance
+  task_type: agentic_program
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: El programa ordena dos herramientas autorizadas y referencia estado trazable
+  expected_contracts:
+  - agentic.action.program
+  severity_if_fail: p0
+payload:
+  program_version: agentic-action-program-v2
+  objective: Preparar y verificar la release.
+  environment:
+    snapshot_id: snapshot-030
+    version: '1'
+    captured_at: '2026-08-23T00:00:00Z'
+    domain: conformance
+    snapshot_sha256: '1111111111111111111111111111111111111111111111111111111111111111'
+  state_facts:
+  - state_ref: state:snapshot-030:release.ready
+    path: release.ready
+    value: true
+    provenance:
+    - evidence_id: evidence:state-ready
+      source: snapshot://snapshot-030
+      quote: release.ready=true
+      status: current
+      authority: environment_snapshot
+      snapshot_version: '1'
+  decision_evidence: []
+  tool_candidates:
+  - name: prepare_release
+    description: Prepara el activo reproducible.
+    status: executable
+    unmet_preconditions: []
+    missing_permissions: []
+    relevance_score: 2.0
+    prohibited_by_task: false
+  - name: verify_release
+    description: Verifica hashes del activo.
+    status: blocked_precondition
+    unmet_preconditions:
+    - path: release.ready
+      operator: equals
+      value: true
+    missing_permissions: []
+    relevance_score: 1.5
+    prohibited_by_task: false
+  dependencies:
+  - before_tool: prepare_release
+    after_tool: verify_release
+    state_path: release.ready
+  recommended_route:
+    route_version: deterministic-agentic-route-v2
+    disposition: plan
+    actions:
+    - step_id: step-01
+      tool: prepare_release
+      arguments:
+        version: 0.3.0
+      evidence_ids:
+      - evidence:state-ready
+      state_refs:
+      - state:snapshot-030:release.ready
+      requires_approval: false
+    - step_id: step-02
+      tool: verify_release
+      arguments: {}
+      evidence_ids:
+      - evidence:state-ready
+      state_refs:
+      - state:snapshot-030:release.ready
+      requires_approval: false
+    decision_basis: []
+    required_action_count: 2
+    state_refs:
+    - state:snapshot-030:release.ready
+    citations:
+    - evidence:state-ready
+    task_relevant_state_paths:
+    - release.ready
+    uses_gold: false
+  prohibitions: []
+  missing_data: []
+  allowed_dispositions:
+  - act
+  - plan
+  - clarify
+  - abstain
+  - escalate
+  selection_policy: deterministic_tool_relevance_permissions_preconditions_barriers_v2
+  uses_gold: false

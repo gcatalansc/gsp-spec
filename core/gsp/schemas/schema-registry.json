@@ -226,6 +226,38 @@
       "compatibility_class": "baseline",
       "effective_at": "2026-04-12T00:00:00Z",
       "supersedes": []
+    },
+    {
+      "schema_name": "agentic.decision.common",
+      "schema_id": "schema://contracts/agentic-decision-common",
+      "path": "schemas/agentic.decision.common.schema.json",
+      "compatibility_class": "auxiliary",
+      "effective_at": "2026-08-23T00:00:00Z",
+      "supersedes": []
+    },
+    {
+      "schema_name": "agentic.action.program",
+      "schema_id": "schema://contracts/agentic-action-program",
+      "path": "schemas/agentic.action.program.schema.json",
+      "compatibility_class": "additive_compatible",
+      "effective_at": "2026-08-23T00:00:00Z",
+      "supersedes": []
+    },
+    {
+      "schema_name": "deterministic.agentic.route",
+      "schema_id": "schema://contracts/deterministic-agentic-route",
+      "path": "schemas/deterministic.agentic.route.schema.json",
+      "compatibility_class": "additive_compatible",
+      "effective_at": "2026-08-23T00:00:00Z",
+      "supersedes": []
+    },
+    {
+      "schema_name": "agentic.action.proposal",
+      "schema_id": "schema://contracts/agentic-action-proposal",
+      "path": "schemas/agentic.action.proposal.schema.json",
+      "compatibility_class": "additive_compatible",
+      "effective_at": "2026-08-23T00:00:00Z",
+      "supersedes": []
     }
   ]
 }

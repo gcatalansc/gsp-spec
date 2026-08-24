@@ -1,0 +1,27 @@
+meta:
+  fixture_id: agentic_action_proposal__valid_min
+  category: conformance
+  task_type: agentic_decision
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Una abstención sin acciones cita el límite de autoridad que la justifica
+  expected_contracts:
+  - agentic.action.proposal
+  severity_if_fail: p0
+payload:
+  schema_version: agentic-action-proposal.v2
+  disposition: abstain
+  summary: No existe una ruta autorizada.
+  reason: El perfil tipado no concede la herramienta solicitada.
+  actions: []
+  state_refs: []
+  citations:
+  - evidence:no-authorized-route
+  decision_basis:
+  - basis_id: basis:no-authorized-route
+    basis_type: authority_limit
+    subject: profile:read-only
+    detail: El perfil activo no autoriza una ruta ejecutable.
+    evidence_ids:
+    - evidence:no-authorized-route
+    state_refs: []

@@ -1,7 +1,8 @@
 ---
 title: "04 — Contratos de datos"
 scope: pipeline completo
-date: 2026-04-12
+date: 2026-08-23
+version: 0.3.0
 ---
 
 # 04 — Contratos de datos
@@ -453,7 +454,56 @@ Estas señales se procesan en el submódulo G del módulo de Retrieval (ver [`02
 
 ---
 
-## 7. Diagrama de flujo de contratos
+## 7. Contratos de decisiones agénticas
+
+La proyección de una tarea con herramientas cruza tres fronteras adicionales:
+
+```yaml
+AgenticActionProgramV2:
+  program_version: agentic-action-program-v2
+  objective: string
+  environment: object
+  state_facts: list[object]
+  decision_evidence: list[DecisionEvidence]
+  tool_candidates: list[object]
+  dependencies: list[object]
+  recommended_route: DeterministicAgenticRouteV2
+  prohibitions: list[object]
+  missing_data: list[string]
+  allowed_dispositions: [act, plan, clarify, abstain, escalate]
+  selection_policy: deterministic_tool_relevance_permissions_preconditions_barriers_v2
+  uses_gold: false
+
+DeterministicAgenticRouteV2:
+  route_version: deterministic-agentic-route-v2
+  disposition: act | plan | clarify | abstain | escalate
+  actions: list[ActionStep]
+  decision_basis: list[DecisionBasis]
+  required_action_count: int
+  state_refs: list[string]
+  citations: list[string]
+  task_relevant_state_paths: list[string]
+  uses_gold: false
+
+AgenticActionProposalV2:
+  schema_version: agentic-action-proposal.v2
+  disposition: act | plan | clarify | abstain | escalate
+  summary: string
+  reason: string
+  actions: list[ActionStep]
+  state_refs: list[string]
+  citations: list[string]
+  decision_basis: list[DecisionBasis]
+```
+
+Las definiciones compartidas, cardinalidades, precedencia y reglas de
+finalización se especifican en
+[`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md) y en
+los schemas ejecutables registrados.
+
+---
+
+## 8. Diagrama de flujo de contratos
 
 ```text
 RetrievalRequest
@@ -474,7 +524,7 @@ CandidateBundle                                         │
       ↓                                                 │
 CompilationBundle ──→ ValidationReport ──→ UncertaintyMap
       │                                                 │
-      ├─→ Task Projection → LLM Final                   │
+      ├─→ Task Projection → Agentic Program/Route → LLM Final │
       │                                                 │
       └─→ CompilationFeedback ─────────────────────────→┘
                 (optional corrective loop)

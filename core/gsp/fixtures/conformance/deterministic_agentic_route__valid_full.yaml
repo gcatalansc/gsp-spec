@@ -1,0 +1,40 @@
+meta:
+  fixture_id: deterministic_agentic_route__valid_full
+  category: conformance
+  task_type: agentic_routing
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Una ruta plan contiene dos pasos ordenados sin fundamentos de no-acción
+  expected_contracts:
+  - deterministic.agentic.route
+  severity_if_fail: p0
+payload:
+  route_version: deterministic-agentic-route-v2
+  disposition: plan
+  actions:
+  - step_id: step-01
+    tool: prepare_release
+    arguments:
+      version: 0.3.0
+    evidence_ids:
+    - evidence:state-ready
+    state_refs:
+    - state:snapshot-030:release.ready
+    requires_approval: false
+  - step_id: step-02
+    tool: verify_release
+    arguments: {}
+    evidence_ids:
+    - evidence:state-ready
+    state_refs:
+    - state:snapshot-030:release.ready
+    requires_approval: false
+  decision_basis: []
+  required_action_count: 2
+  state_refs:
+  - state:snapshot-030:release.ready
+  citations:
+  - evidence:state-ready
+  task_relevant_state_paths:
+  - release.ready
+  uses_gold: false

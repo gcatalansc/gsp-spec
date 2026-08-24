@@ -1,0 +1,20 @@
+meta:
+  fixture_id: agentic_action_proposal__invalid_disposition_invariant
+  category: conformance
+  task_type: agentic_decision
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: La disposición act sin una acción se rechaza
+  expected_contracts:
+  - agentic.action.proposal
+  severity_if_fail: p0
+payload:
+  schema_version: agentic-action-proposal.v2
+  disposition: act
+  summary: Ejecutar.
+  reason: Ruta disponible.
+  actions: []
+  state_refs: []
+  citations: []
+  decision_basis: []
+invalid_reason: act exige exactamente una acción

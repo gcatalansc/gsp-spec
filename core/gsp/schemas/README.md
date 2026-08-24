@@ -11,6 +11,8 @@ Este directorio contiene la forma ejecutable de los contratos del GSP.
 - `core/gsp/schemas/schema-registry.schema.json` valida la forma del registry GSP.
 - `core/gsp/schemas/schema-registry.schema.json` declara `$id: core/gsp/schemas/schema-registry.schema.json`; este ID es único frente al registry raíz y se resuelve por path root-relative.
 - Todo cambio de contrato debe pasar por fixtures y tests.
+- Las decisiones agénticas comparten `DecisionEvidence`, `DecisionBasis` y
+  `ActionStep` mediante `agentic.decision.common.schema.json`.
 
 ## Inventario
 
@@ -35,3 +37,7 @@ Este directorio contiene la forma ejecutable de los contratos del GSP.
 - `checkpoint.schema.json`
 - `tool.execution.schema.json`
 - `action.trace.schema.json`
+- `agentic.decision.common.schema.json`
+- `agentic.action.program.schema.json`
+- `deterministic.agentic.route.schema.json`
+- `agentic.action.proposal.schema.json`

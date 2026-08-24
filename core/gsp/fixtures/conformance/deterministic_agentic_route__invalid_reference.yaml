@@ -1,0 +1,29 @@
+meta:
+  fixture_id: deterministic_agentic_route__invalid_reference
+  category: conformance
+  task_type: agentic_routing
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Un paso que cita evidencia no declarada por la ruta se rechaza semánticamente
+  expected_contracts:
+  - deterministic.agentic.route
+  severity_if_fail: p0
+payload:
+  route_version: deterministic-agentic-route-v2
+  disposition: act
+  actions:
+  - step_id: step-01
+    tool: prepare_release
+    arguments: {}
+    evidence_ids:
+    - evidence:not-declared
+    state_refs: []
+    requires_approval: false
+  decision_basis: []
+  required_action_count: 1
+  state_refs: []
+  citations:
+  - evidence:declared
+  task_relevant_state_paths: []
+  uses_gold: false
+invalid_reason: actions.evidence_ids no está contenido en citations

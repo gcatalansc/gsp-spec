@@ -1,0 +1,39 @@
+meta:
+  fixture_id: agentic_action_program__invalid_disposition_invariant
+  category: conformance
+  task_type: agentic_program
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Un programa cuya ruta act no contiene una acción se rechaza
+  expected_contracts:
+  - agentic.action.program
+  severity_if_fail: p0
+payload:
+  program_version: agentic-action-program-v2
+  objective: Ejecutar una operación.
+  environment:
+    snapshot_id: snapshot-030
+    version: '1'
+    captured_at: '2026-08-23T00:00:00Z'
+    domain: conformance
+    snapshot_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  state_facts: []
+  decision_evidence: []
+  tool_candidates: []
+  dependencies: []
+  recommended_route:
+    route_version: deterministic-agentic-route-v2
+    disposition: act
+    actions: []
+    decision_basis: []
+    required_action_count: 0
+    state_refs: []
+    citations: []
+    task_relevant_state_paths: []
+    uses_gold: false
+  prohibitions: []
+  missing_data: []
+  allowed_dispositions: [act, plan, clarify, abstain, escalate]
+  selection_policy: deterministic_tool_relevance_permissions_preconditions_barriers_v2
+  uses_gold: false
+invalid_reason: La ruta act exige exactamente una acción

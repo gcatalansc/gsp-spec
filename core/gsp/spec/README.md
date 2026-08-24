@@ -1,6 +1,7 @@
 ---
 title: "Grounded Semantic Pipeline — Especificación técnica unificada"
-date: 2026-04-12
+date: 2026-08-23
+version: 0.3.0
 codename: GSP
 ---
 
@@ -43,10 +44,11 @@ Query / User Input
 └──────────────────┬──────────────────────────┘
                    ↓
 ┌─────────────────────────────────────────────┐
-│  CAPA 4 — LLM / TOOL EXECUTION             │
+│  CAPA 4 — AGENTIC DECISION / EXECUTION      │
 │                                             │
-│  Agent Runtime (sessions + checkpoints)     │
-│  → Response                                 │
+│  Program + deterministic route              │
+│  → model proposal → fail-closed finalize  │
+│  → authorized simulation/execution          │
 └─────────────────────────────────────────────┘
 ```
 
@@ -78,6 +80,7 @@ Query / User Input
 | [`21-CODEX-EXECUTION-PROFILE.md`](21-CODEX-EXECUTION-PROFILE.md) | Perfil estructural de consumo: superficies primarias, partición del árbol, mutabilidad coordinada |
 | [`22-MCP-AND-TOOLING.md`](22-MCP-AND-TOOLING.md) | MCP y superficie de herramientas: resources, prompts, tools, approvals |
 | [`23-REFERENCE-REPOSITORY.md`](23-REFERENCE-REPOSITORY.md) | Topología estructural de referencia del árbol |
+| [`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md) | Gobernanza de programas, rutas, propuestas y decisiones sin acciones |
 | [`GLOSSARY.md`](GLOSSARY.md) | Glosario canónico de términos técnicos |
 | `../schemas/` | Contratos ejecutables en JSON Schema Draft 2020-12 |
 | `../ontology/` | Snapshots ontológicos, shapes SHACL, reglas y perfil RDF persistente |
@@ -117,7 +120,7 @@ Donde se citan preprints 2026, se usan como evidencia direccional, no como conse
 3. Leer [`10-MEMORY-ARCHITECTURE.md`](10-MEMORY-ARCHITECTURE.md), [`11-CONTEXT-ENGINEERING.md`](11-CONTEXT-ENGINEERING.md), [`12-TASK-PROJECTION.md`](12-TASK-PROJECTION.md) y [`15-AGENT-RUNTIME.md`](15-AGENT-RUNTIME.md) como la capa 3.
 4. Consultar [`04-CONTRACTS.md`](04-CONTRACTS.md) y [`13-MEMORY-CONTRACTS.md`](13-MEMORY-CONTRACTS.md) como referencia de las interfaces narrativas.
 5. Usar [`16-EXECUTABLE-CONTRACTS.md`](16-EXECUTABLE-CONTRACTS.md), `../schemas/` y `../openapi/` como forma ejecutable de esos contratos.
-6. Leer [`17-DETERMINISTIC-OPERATORS.md`](17-DETERMINISTIC-OPERATORS.md) y [`18-TRANSACTION-AND-CONCURRENCY.md`](18-TRANSACTION-AND-CONCURRENCY.md) para las reglas exactas de decisión y consistencia.
+6. Leer [`17-DETERMINISTIC-OPERATORS.md`](17-DETERMINISTIC-OPERATORS.md), [`18-TRANSACTION-AND-CONCURRENCY.md`](18-TRANSACTION-AND-CONCURRENCY.md) y [`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md) para las reglas exactas de decisión, autoridad y consistencia.
 7. Usar [`05-EVALUATION.md`](05-EVALUATION.md), [`14-MEMORY-EVALUATION.md`](14-MEMORY-EVALUATION.md) y [`19-CONFORMANCE-SUITE.md`](19-CONFORMANCE-SUITE.md) para métricas, suites y criterios críticos de conformance.
 8. [`06-SECURITY.md`](06-SECURITY.md), [`07-ANTI-PATTERNS.md`](07-ANTI-PATTERNS.md) y [`20-GOVERNANCE-AND-OPERATIONS.md`](20-GOVERNANCE-AND-OPERATIONS.md) cubren la operación segura.
 9. [`09-IMPLEMENTATION-GUIDE.md`](09-IMPLEMENTATION-GUIDE.md), [`21-CODEX-EXECUTION-PROFILE.md`](21-CODEX-EXECUTION-PROFILE.md), [`22-MCP-AND-TOOLING.md`](22-MCP-AND-TOOLING.md), [`23-REFERENCE-REPOSITORY.md`](23-REFERENCE-REPOSITORY.md) y `../AGENTS.md` cubren dependencias, particiones y superficies auxiliares del árbol.

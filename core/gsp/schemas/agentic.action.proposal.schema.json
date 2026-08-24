@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema://contracts/agentic-action-proposal",
+  "title": "AgenticActionProposalV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "disposition",
+    "summary",
+    "reason",
+    "actions",
+    "state_refs",
+    "citations",
+    "decision_basis"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agentic-action-proposal.v2"
+    },
+    "disposition": {
+      "enum": [
+        "act",
+        "plan",
+        "clarify",
+        "abstain",
+        "escalate"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "schema://contracts/agentic-decision-common#/$defs/ActionStep"
+      }
+    },
+    "state_refs": {
+      "$ref": "schema://contracts/agentic-decision-common#/$defs/stringSet"
+    },
+    "citations": {
+      "$ref": "schema://contracts/agentic-decision-common#/$defs/stringSet"
+    },
+    "decision_basis": {
+      "type": "array",
+      "items": {
+        "$ref": "schema://contracts/agentic-decision-common#/$defs/DecisionBasis"
+      },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "act"
+          }
+        },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "decision_basis": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "plan"
+          }
+        },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "minItems": 2
+          },
+          "decision_basis": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "clarify"
+          }
+        },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "maxItems": 0
+          },
+          "citations": {
+            "minItems": 1
+          },
+          "decision_basis": {
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "schema://contracts/agentic-decision-common#/$defs/DecisionBasis"
+                },
+                {
+                  "properties": {
+                    "basis_type": {
+                      "const": "missing_state"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "abstain"
+          }
+        },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "maxItems": 0
+          },
+          "citations": {
+            "minItems": 1
+          },
+          "decision_basis": {
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "schema://contracts/agentic-decision-common#/$defs/DecisionBasis"
+                },
+                {
+                  "properties": {
+                    "basis_type": {
+                      "enum": ["prohibition", "authority_limit"]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "escalate"
+          }
+        },
+        "required": ["disposition"]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "maxItems": 0
+          },
+          "citations": {
+            "minItems": 1
+          },
+          "decision_basis": {
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "schema://contracts/agentic-decision-common#/$defs/DecisionBasis"
+                },
+                {
+                  "properties": {
+                    "basis_type": {
+                      "const": "authority_limit"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

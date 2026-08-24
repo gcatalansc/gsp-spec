@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema://contracts/agentic-decision-common",
+  "title": "Agentic decision shared definitions",
+  "$defs": {
+    "stringSet": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "DecisionEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source",
+        "quote",
+        "authority"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "DecisionBasis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis_id",
+        "basis_type",
+        "subject",
+        "detail",
+        "evidence_ids",
+        "state_refs"
+      ],
+      "properties": {
+        "basis_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis_type": {
+          "enum": [
+            "authority_limit",
+            "missing_state",
+            "prohibition"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/nonEmptyStringSet"
+        },
+        "state_refs": {
+          "$ref": "#/$defs/stringSet"
+        }
+      }
+    },
+    "nonEmptyStringSet": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stringSet"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "ActionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "tool",
+        "arguments",
+        "evidence_ids",
+        "state_refs",
+        "requires_approval"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/stringSet"
+        },
+        "state_refs": {
+          "$ref": "#/$defs/stringSet"
+        },
+        "requires_approval": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

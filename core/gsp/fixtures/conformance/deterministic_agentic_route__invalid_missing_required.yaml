@@ -1,0 +1,20 @@
+meta:
+  fixture_id: deterministic_agentic_route__invalid_missing_required
+  category: conformance
+  task_type: agentic_routing
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: Una ruta sin route_version se rechaza
+  expected_contracts:
+  - deterministic.agentic.route
+  severity_if_fail: p0
+payload:
+  disposition: abstain
+  actions: []
+  decision_basis: []
+  required_action_count: 0
+  state_refs: []
+  citations: []
+  task_relevant_state_paths: []
+  uses_gold: false
+invalid_reason: Falta route_version

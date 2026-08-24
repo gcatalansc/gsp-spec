@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: GSP Control Plane
-  version: contract
+  version: 0.3.0
   description: Superficie HTTP de referencia para Retrieval, Compilation, Memory,
     Context, Task Projection y Runtime.
 servers:
@@ -46,6 +46,12 @@ components:
       $ref: ../schemas/restore.request.schema.json
     SessionState:
       $ref: ../schemas/session.state.schema.json
+    AgenticActionProgramV2:
+      $ref: ../schemas/agentic.action.program.schema.json
+    DeterministicAgenticRouteV2:
+      $ref: ../schemas/deterministic.agentic.route.schema.json
+    AgenticActionProposalV2:
+      $ref: ../schemas/agentic.action.proposal.schema.json
     ErrorEnvelope:
       $ref: ../schemas/common.schema.json#/$defs/errorEnvelope
   headers:

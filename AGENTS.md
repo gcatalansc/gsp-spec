@@ -3,32 +3,33 @@
 ## Lectura obligatoria y orden exacto
 
 1. `AGENTS.md`
-2. `README.md`
+2. `README.md`, `VERSION` y `RELEASE.json`
 3. `spec/CONTRACT_CANON.md`
-4. `schemas/schema-registry.json`
-5. `codex/config-registry.json`
-6. `spec/RETRIEVAL_RAG.md`
-7. `spec/SEMANTIC_COMPILATION.md`
-8. `openapi/plataforma-control-plane.openapi.yaml`
-9. `verticals/agent/openapi/agent-product-surface.openapi.yaml`
-10. `verticals/agent/openapi/agent-pipeline-control-plane.openapi.yaml`
-11. `verticals/agent/shared/schemas/`
-12. `verticals/trading_mt5/openapi/mt5-control-plane.openapi.yaml`
-13. `verticals/trading_mt5/schemas/`
-14. `codex/IMPLEMENTATION_SEQUENCE.md`
-15. `codex/BOOTSTRAP_REPO.md`
-16. `codex/STACK_FREEZE.md`
-17. `codex/CODEGEN_MATRIX.md`
-18. `codex/GENERATED_BOUNDARIES.md`
-19. `codex/COMMAND_SURFACE.md`
-20. `codex/CONFORMANCE_HARNESS.md`
-21. `codex/DONE_CRITERIA.md`
-22. `codex/slices/<slice>.md`
-23. `core/gsp/AGENTS.md`, `verticals/agent/AGENTS.md` o `verticals/trading_mt5/AGENTS.md` según slice
+4. `spec/RETRIEVAL_RAG.md`
+5. `spec/SEMANTIC_COMPILATION.md`
+6. `core/gsp/spec/01-ARCHITECTURE.md`
+7. `core/gsp/spec/12-TASK-PROJECTION.md`
+8. `core/gsp/spec/15-AGENT-RUNTIME.md`
+9. `core/gsp/spec/16-EXECUTABLE-CONTRACTS.md`
+10. `core/gsp/spec/17-DETERMINISTIC-OPERATORS.md`
+11. `core/gsp/spec/18-TRANSACTION-AND-CONCURRENCY.md`
+12. `core/gsp/spec/19-CONFORMANCE-SUITE.md`
+13. `core/gsp/spec/24-AGENTIC-DECISION-GOVERNANCE.md`
+14. `core/gsp/schemas/schema-registry.json`
+15. `core/gsp/schemas/README.md`
+16. `core/gsp/ontology/README.md`
+17. `core/gsp/openapi/gsp-control-plane.openapi.yaml`
+18. `core/gsp/fixtures/README.md`
+19. `codex/STACK_FREEZE.md`
+20. `codex/CODEGEN_MATRIX.md`
+21. `codex/GENERATED_BOUNDARIES.md`
+22. `codex/COMMAND_SURFACE.md`
+23. `codex/CONFORMANCE_HARNESS.md`, `codex/DONE_CRITERIA.md` y el slice aplicable
 
 ## Alcance de escritura permitido
 
-Durante la materialización se escribe solo en el repositorio implementado y solo dentro del slice activo:
+Durante la materialización de una implementación consumidora se escribe solo en
+el repositorio implementado y dentro del slice activo:
 
 - `apps/`
 - `libs/`
@@ -42,9 +43,12 @@ Durante la materialización se escribe solo en el repositorio implementado y sol
 - `runtime/artifacts/`
 - `runtime/checkpoints/`
 
-Los documentos, schemas, OpenAPI y fixtures de este paquete son fuente de verdad de lectura para Codex.
+Los documentos, schemas, OpenAPI y fixtures de este paquete son fuente de verdad
+de lectura para implementaciones consumidoras. Su evolución solo se realiza en
+este repositorio, con versión nueva, tests contract-first, manifiesto regenerado y
+tag nuevo; nunca reescribiendo una publicación anterior.
 
-## Rutas prohibidas
+## Rutas prohibidas durante materialización consumidora
 
 No tocar ni reespecificar durante implementación:
 

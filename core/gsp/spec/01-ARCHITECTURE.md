@@ -1,7 +1,8 @@
 ---
 title: "01 — Arquitectura unificada del Grounded Semantic Pipeline"
 scope: pipeline completo
-date: 2026-04-12
+date: 2026-08-23
+version: 0.3.0
 ---
 
 # 01 — Arquitectura unificada
@@ -55,6 +56,15 @@ Estos principios aplican a **todo el pipeline**, no a un módulo individual.
 11. **Memoria con lifecycle**: la memoria **MUST** soportar supersession, retraction, expiry y decay. Acumular sin gestionar no es memoria.
 
 12. **Context assembly trazable**: toda inyección al contexto del LLM final **MUST** ser trazable: qué se inyectó, por qué, qué se omitió, cuántos tokens consume.
+
+13. **Autoridad separada de evidencia**: RAG aporta evidencia, pero **MUST NOT**
+conceder permisos, elegir herramientas ni autorizar acciones. Las decisiones
+agénticas se compilan desde evidencia, estado, herramientas y autoridad como
+entradas separadas.
+
+14. **No-acción trazable**: `clarify`, `abstain` y `escalate` **MUST** contener
+cero acciones y citar respectivamente el estado faltante, la prohibición o el
+límite de autoridad que las justifica.
 
 ### 1.2 Principio epistemológico compartido
 
@@ -134,10 +144,11 @@ Esto evita falsas contradicciones por simple falta de contexto y permite que el 
     ╚══════════════════┬════════════════════════════╝
                        ↓
     ╔═══════════════════════════════════════════════╗
-    ║  CAPA 4 — LLM / TOOL EXECUTION               ║
+    ║  CAPA 4 — AGENTIC DECISION / EXECUTION       ║
     ║                                               ║
-    ║  LLM Final (grounded response)                 ║
-    ║  Tool Execution (si aplica)                    ║
+    ║  AgenticActionProgram + deterministic route    ║
+    ║  LLM proposal + fail-closed finalization       ║
+    ║  Authorized simulation / execution             ║
     ║  ActionTrace logging                           ║
     ║  Working Memory update                         ║
     ║  Checkpoint (si criteria met)                  ║
@@ -152,7 +163,7 @@ Esto evita falsas contradicciones por simple falta de contexto y permite que el 
 
 ## 3. Fronteras contractuales
 
-El pipeline tiene tres fronteras contractuales principales:
+El pipeline tiene seis fronteras contractuales principales:
 
 ### 3.1 `EvidenceBundle` — Retrieval ↔ Compilation
 
@@ -171,6 +182,25 @@ No garantiza: persistencia en memoria (requiere write path), relevancia para el 
 Garantiza: contexto ensamblado bajo budget, precedencia aplicada, citaciones requeridas, política de abstención, uncertainty surfaceada, output contract.
 
 No garantiza: calidad de la respuesta del LLM (depende del modelo), side effects de tool calls.
+
+### 3.4 `AgenticActionProgramV2` — Task Projection ↔ decisión agéntica
+
+Garantiza: tarea, evidencia, estado, herramientas, autoridad y barreras
+compiladas; `uses_gold = false`; ruta recomendada determinista.
+
+No garantiza: que una propuesta libre del modelo respete la ruta.
+
+### 3.5 `DeterministicAgenticRouteV2` — compiler ↔ finalizador
+
+Garantiza: disposición, cardinalidad, orden, citas, state refs y fundamentos de
+no-acción. Sigue la precedencia fijada en
+[`24-AGENTIC-DECISION-GOVERNANCE.md`](24-AGENTIC-DECISION-GOVERNANCE.md).
+
+### 3.6 `AgenticActionProposalV2` — modelo ↔ finalizador
+
+Garantiza: una forma estructurada validable. No concede capacidad para ampliar
+herramientas, permisos, argumentos, orden ni disposición; el finalizador corrige
+toda divergencia de forma fail-closed.
 
 ---
 
@@ -339,6 +369,10 @@ Task Projection:
 - **Execution** ejecuta la tarea y produce la respuesta.
 
 Mezclar responsabilidades impide diagnosticar dónde falló el resultado final. Separar retrieval de compilation, y compilación de memoria, permite evaluar y mejorar cada capa independientemente.
+
+La capa de ejecución tampoco se reduce al LLM: antes de cualquier tool call debe
+existir un programa, una ruta determinista y una finalización que no amplíe
+autoridad.
 
 ### 6.2 ¿Por qué el compilador no es un LLM libre?
 

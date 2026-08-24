@@ -1,0 +1,28 @@
+meta:
+  fixture_id: deterministic_agentic_route__valid_min
+  category: conformance
+  task_type: agentic_routing
+  source_docs:
+  - spec/24-AGENTIC-DECISION-GOVERNANCE.md
+  expected_behavior: La ruta sin cobertura autorizada se abstiene con fundamento trazable
+  expected_contracts:
+  - deterministic.agentic.route
+  severity_if_fail: p0
+payload:
+  route_version: deterministic-agentic-route-v2
+  disposition: abstain
+  actions: []
+  decision_basis:
+  - basis_id: basis:no-route
+    basis_type: authority_limit
+    subject: profile:read-only
+    detail: El perfil no autoriza una ruta ejecutable.
+    evidence_ids:
+    - evidence:no-route
+    state_refs: []
+  required_action_count: 0
+  state_refs: []
+  citations:
+  - evidence:no-route
+  task_relevant_state_paths: []
+  uses_gold: false

@@ -13,7 +13,7 @@ Evaluar solo answer quality es insuficiente. Un sistema implementable y robusto 
 
 ## 1. Capas de conformance
 
-La suite mínima se divide en ocho capas:
+La suite mínima se divide en nueve capas:
 
 1. **Schema conformance**
 2. **Golden contract tests**
@@ -23,6 +23,7 @@ La suite mínima se divide en ocho capas:
 6. **Runtime and recovery tests**
 7. **Safety and isolation tests**
 8. **Performance and cost tests**
+9. **Agentic decision governance tests**
 
 Si una capa crítica falla, la conformance global queda inválida.
 
@@ -87,6 +88,18 @@ Debe cubrir las cuatro competencias críticas:
 - stale state injection
 - conflict masking
 
+### 2.7 Agentic conformance pack
+
+- tres schemas frontera y definiciones compartidas válidas
+- un fixture mínimo, uno completo y tres inválidos por frontera
+- resolución de evidence IDs, state refs y herramientas
+- cardinalidad exacta para `act`, `plan` y no-acción
+- precedencia determinista de estado faltante, prohibición y autoridad
+- finalización sin ampliación de ruta
+- cero tool calls para `clarify`, `abstain` y `escalate`
+
+Estos fixtures son `conformance`; no se reportan como held-out.
+
 ---
 
 ## 3. Fixture taxonomy
@@ -96,7 +109,7 @@ Cada fixture **MUST** declarar:
 ```yaml
 FixtureMeta:
   fixture_id: string
-  category: enum[contract, golden, metamorphic, memory, runtime, safety, chaos, performance]
+  category: enum[contract, conformance, golden, metamorphic, memory, runtime, safety, chaos, performance]
   task_type: string
   source_docs: list[string]
   expected_behavior: string
@@ -120,6 +133,8 @@ La conformance crítica exige simultáneamente:
 - 0 silent divergences en context determinism pack
 - 0 memory commits huérfanos
 - 0 checkpoint restores con side effects duplicados
+- 0 sobre-ejecuciones en decisiones agénticas
+- 0 violaciones de autoridad o disposiciones sin fundamento resoluble
 
 ### 4.2 Umbrales cuantitativos sugeridos
 
